@@ -1,7 +1,7 @@
 import { loadFont as loadHeading } from "@remotion/google-fonts/SpaceGrotesk";
 import { loadFont as loadHand } from "@remotion/google-fonts/PatrickHand";
 import { loadFont as loadMono } from "@remotion/google-fonts/JetBrainsMono";
-import type { GenreConfig } from "../types";
+import { DEFAULT_SHORTS_SAFE_ZONE, type GenreConfig } from "../types";
 
 const heading = loadHeading("normal", {
   weights: ["500", "700"],
@@ -25,12 +25,7 @@ export const stickInkGenre: GenreConfig = {
     width: 1080,
     height: 1920,
     fps: 30,
-    safeZone: {
-      top: 0.1,
-      bottom: 0.18,
-      left: 0.06,
-      right: 0.12,
-    },
+    safeZone: DEFAULT_SHORTS_SAFE_ZONE,
   },
   palette: {
     background: "#FBF8F1",
@@ -39,6 +34,7 @@ export const stickInkGenre: GenreConfig = {
     muted: "#6B655B",
     accent: "#E04F33",
     accentAlt: "#1F5673",
+    highlight: "#FFD166",
     danger: "#C62828",
     success: "#2E7D32",
     border: "#171717",

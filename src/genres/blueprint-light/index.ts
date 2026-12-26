@@ -1,6 +1,6 @@
 import { loadFont as loadSans } from "@remotion/google-fonts/SpaceGrotesk";
 import { loadFont as loadMono } from "@remotion/google-fonts/JetBrainsMono";
-import type { GenreConfig } from "../types";
+import { DEFAULT_SHORTS_SAFE_ZONE, type GenreConfig } from "../types";
 
 const sans = loadSans("normal", {
   weights: ["500", "700"],
@@ -20,12 +20,7 @@ export const blueprintLightGenre: GenreConfig = {
     width: 1080,
     height: 1920,
     fps: 30,
-    safeZone: {
-      top: 0.1,
-      bottom: 0.18,
-      left: 0.06,
-      right: 0.12,
-    },
+    safeZone: DEFAULT_SHORTS_SAFE_ZONE,
   },
   palette: {
     background: "#F1F5F8",
@@ -34,6 +29,7 @@ export const blueprintLightGenre: GenreConfig = {
     muted: "#526678",
     accent: "#D97706",
     accentAlt: "#1D5E8C",
+    highlight: "#FBBF24",
     danger: "#C62828",
     success: "#1F7A4C",
     border: "#14283C",

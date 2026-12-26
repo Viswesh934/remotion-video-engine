@@ -1,7 +1,7 @@
 import { loadFont as loadSerif } from "@remotion/google-fonts/Newsreader";
 import { loadFont as loadSans } from "@remotion/google-fonts/Inter";
 import { loadFont as loadMono } from "@remotion/google-fonts/JetBrainsMono";
-import type { GenreConfig } from "../types";
+import { DEFAULT_SHORTS_SAFE_ZONE, type GenreConfig } from "../types";
 
 const serif = loadSerif("normal", {
   weights: ["500", "700"],
@@ -25,12 +25,7 @@ export const editorialPaperGenre: GenreConfig = {
     width: 1080,
     height: 1920,
     fps: 30,
-    safeZone: {
-      top: 0.1,
-      bottom: 0.18,
-      left: 0.06,
-      right: 0.12,
-    },
+    safeZone: DEFAULT_SHORTS_SAFE_ZONE,
   },
   palette: {
     background: "#F7F3EA",
@@ -39,6 +34,7 @@ export const editorialPaperGenre: GenreConfig = {
     muted: "#5E5A52",
     accent: "#B83B2A",
     accentAlt: "#1D4E4F",
+    highlight: "#E6B84C",
     danger: "#B91C1C",
     success: "#1F6F4A",
     border: "#2B2823",
