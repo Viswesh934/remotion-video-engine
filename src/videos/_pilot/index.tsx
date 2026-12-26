@@ -1,14 +1,17 @@
 import React from "react";
 import { Sequence, useVideoConfig } from "remotion";
+import { z } from "zod";
 import { getGenre } from "../../genres";
 import { Captions, Frame, GenreProvider } from "../../primitives";
 import { DialogueScene, Headline, SoloScene, StatScene } from "../../scenes";
 import { msToFrames } from "../../voice/types";
 import { pilotTimeline } from "./script";
 
-export interface StickInkPilotProps {
-  genreId?: "stick-ink" | "editorial-paper" | "blueprint-light";
-}
+export const stickInkPilotSchema = z.object({
+  genreId: z.enum(["stick-ink", "editorial-paper", "blueprint-light"]),
+});
+
+export type StickInkPilotProps = z.infer<typeof stickInkPilotSchema>;
 
 export const StickInkPilot: React.FC<StickInkPilotProps> = ({
   genreId = "stick-ink",
