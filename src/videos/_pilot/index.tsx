@@ -1,13 +1,8 @@
 import React from "react";
-import { AbsoluteFill, Sequence, useVideoConfig } from "remotion";
+import { Sequence, useVideoConfig } from "remotion";
 import { getGenre } from "../../genres";
-import {
-  Camera,
-  Captions,
-  Frame,
-  GenreProvider,
-  StickFigure,
-} from "../../primitives";
+import { Captions, Frame, GenreProvider } from "../../primitives";
+import { DialogueScene, Headline, SoloScene, StatScene } from "../../scenes";
 import { msToFrames } from "../../voice/types";
 import { pilotTimeline } from "./script";
 
@@ -19,10 +14,9 @@ export const StickInkPilot: React.FC<StickInkPilotProps> = ({
   genreId = "stick-ink",
 }) => {
   const genre = getGenre(genreId);
-  const { fps, width, height } = useVideoConfig();
+  const { fps } = useVideoConfig();
 
-  const [hook, twist, punch] = pilotTimeline.beats;
-  const hookStart = msToFrames(hook.startMs, fps);
+  const [, twist, punch] = pilotTimeline.beats;
   const twistStart = msToFrames(twist.startMs, fps);
   const punchStart = msToFrames(punch.startMs, fps);
   const totalFrames = msToFrames(pilotTimeline.durationMs, fps);
@@ -30,122 +24,59 @@ export const StickInkPilot: React.FC<StickInkPilotProps> = ({
   return (
     <GenreProvider genre={genre}>
       <Frame>
-        <AbsoluteFill
-          style={{
-            paddingTop: height * genre.format.safeZone.top,
-            paddingLeft: width * genre.format.safeZone.left,
-            paddingRight: width * genre.format.safeZone.right,
-            alignItems: "center",
-          }}
-        >
-          <div
-            style={{
-              marginTop: height * 0.04,
-              fontFamily: genre.typography.headingFont,
-              fontWeight: genre.typography.headingWeight,
-              fontSize: Math.round(width * 0.068),
-              textAlign: "center",
-              lineHeight: 1.08,
-              color: genre.palette.ink,
-            }}
-          >
-            Inflation in{" "}
-            <span style={{ color: genre.palette.accent }}>10 seconds</span>
-          </div>
-        </AbsoluteFill>
+        <Headline text="Inflation in" accentText="10 seconds" />
 
         <Sequence durationInFrames={twistStart}>
-          <Camera zoomFrom={1} zoomTo={1.06} durationInFrames={twistStart}>
-            <AbsoluteFill
-              style={{
-                justifyContent: "center",
-                alignItems: "center",
-                flexDirection: "row",
-                gap: Math.round(width * 0.06),
-                paddingBottom: height * 0.08,
-              }}
-            >
-              <StickFigure
-                pose="point"
-                expression="smug"
-                accessory="tie"
-                label="BANK"
-                talking
-                size={Math.round(height * 0.25)}
-              />
-              <StickFigure
-                pose="think"
-                expression="worried"
-                accessory="glasses"
-                label="YOU"
-                flipX
-                size={Math.round(height * 0.24)}
-              />
-            </AbsoluteFill>
-          </Camera>
+          <DialogueScene
+            durationInFrames={twistStart}
+            left={{
+              pose: "point",
+              fromPose: "idle",
+              expression: "smug",
+              accessory: "tie",
+              label: "BANK",
+              bubble: "Brrr...",
+              talking: true,
+            }}
+            right={{
+              pose: "think",
+              expression: "worried",
+              accessory: "glasses",
+              label: "YOU",
+            }}
+          />
         </Sequence>
 
         <Sequence from={twistStart} durationInFrames={punchStart - twistStart}>
-          <Camera
-            zoomFrom={1.06}
-            zoomTo={1.12}
+          <StatScene
             durationInFrames={punchStart - twistStart}
-          >
-            <AbsoluteFill
-              style={{
-                justifyContent: "center",
-                alignItems: "center",
-                flexDirection: "row",
-                gap: Math.round(width * 0.06),
-                paddingBottom: height * 0.08,
-              }}
-            >
-              <StickFigure
-                pose="celebrate"
-                expression="happy"
-                accessory="tie"
-                label="PRINTER"
-                talking
-                size={Math.round(height * 0.25)}
-              />
-              <StickFigure
-                pose="shocked"
-                expression="shocked"
-                accessory="glasses"
-                label="YOU"
-                flipX
-                size={Math.round(height * 0.24)}
-              />
-            </AbsoluteFill>
-          </Camera>
+            chart={{
+              unit: "x",
+              data: [
+                { label: "2020", value: 1 },
+                { label: "2023", value: 2 },
+                { label: "2026", value: 3, highlight: true },
+              ],
+            }}
+          />
         </Sequence>
 
         <Sequence
           from={punchStart}
-          durationInFrames={Math.max(1, totalFrames - punchStart + hookStart)}
+          durationInFrames={Math.max(1, totalFrames - punchStart)}
         >
-          <Camera
-            zoomFrom={1.0}
-            zoomTo={1.08}
-            shake={1.8}
+          <SoloScene
             durationInFrames={Math.max(1, totalFrames - punchStart)}
-          >
-            <AbsoluteFill
-              style={{
-                justifyContent: "center",
-                alignItems: "center",
-                paddingBottom: height * 0.08,
-              }}
-            >
-              <StickFigure
-                pose="shrug"
-                expression="worried"
-                accessory="glasses"
-                label="STILL BROKE"
-                size={Math.round(height * 0.28)}
-              />
-            </AbsoluteFill>
-          </Camera>
+            shake={1.6}
+            bubble="Wait... why?!"
+            character={{
+              pose: "shrug",
+              fromPose: "shocked",
+              expression: "worried",
+              accessory: "glasses",
+              label: "STILL BROKE",
+            }}
+          />
         </Sequence>
 
         <Captions words={pilotTimeline.words} />

@@ -1,5 +1,5 @@
 import React from "react";
-import { useCurrentFrame } from "remotion";
+import { interpolate, useCurrentFrame } from "remotion";
 import { useGenre } from "../GenreProvider";
 
 export type StickPose =
@@ -105,6 +105,9 @@ const POSES: Record<StickPose, PoseData> = {
 
 export interface StickFigureProps {
   pose?: StickPose;
+  /** Optional starting pose to smoothly tween into `pose` over `transitionFrames` */
+  fromPose?: StickPose;
+  transitionFrames?: number;
   expression?: StickExpression;
   accessory?: StickAccessory;
   /** Render height in pixels */
@@ -117,6 +120,20 @@ export interface StickFigureProps {
   flipX?: boolean;
   label?: string;
 }
+
+const blendAngles = (a: LimbAngles, b: LimbAngles, t: number): LimbAngles => ({
+  upper: a.upper + (b.upper - a.upper) * t,
+  lower: a.lower + (b.lower - a.lower) * t,
+});
+
+const blendPose = (from: PoseData, to: PoseData, t: number): PoseData => ({
+  torsoLean: from.torsoLean + (to.torsoLean - from.torsoLean) * t,
+  headTilt: from.headTilt + (to.headTilt - from.headTilt) * t,
+  leftArm: blendAngles(from.leftArm, to.leftArm, t),
+  rightArm: blendAngles(from.rightArm, to.rightArm, t),
+  leftLeg: blendAngles(from.leftLeg, to.leftLeg, t),
+  rightLeg: blendAngles(from.rightLeg, to.rightLeg, t),
+});
 
 const renderExpression = (
   expression: StickExpression,
@@ -215,6 +232,8 @@ const renderExpression = (
  */
 export const StickFigure: React.FC<StickFigureProps> = ({
   pose = "idle",
+  fromPose,
+  transitionFrames = 10,
   expression = "neutral",
   accessory = "none",
   size = 420,
@@ -231,7 +250,15 @@ export const StickFigure: React.FC<StickFigureProps> = ({
   const accent = accentColor ?? genre.palette.accent;
   const sw = Math.max(4, genre.motion.strokeWidth * 0.9);
 
-  const base = POSES[pose];
+  const tweenT = fromPose
+    ? interpolate(frame, [0, Math.max(1, transitionFrames)], [0, 1], {
+        extrapolateLeft: "clamp",
+        extrapolateRight: "clamp",
+      })
+    : 1;
+  const base = fromPose
+    ? blendPose(POSES[fromPose], POSES[pose], tweenT)
+    : POSES[pose];
   const breathe = Math.sin(frame / 14) * 2.2;
   const walkSwing = pose === "walk" ? Math.sin(frame / 5) * 32 : 0;
   const mouthOpen = talking ? Math.abs(Math.sin(frame * 0.55)) : 0;
@@ -355,7 +382,7 @@ export const StickFigure: React.FC<StickFigureProps> = ({
             {accessory === "crown" ? (
               <polygon
                 points="-22,-28 -20,-52 -8,-38 0,-56 8,-38 20,-52 22,-28"
-                fill="#FFD166"
+                fill={genre.palette.highlight}
                 stroke={ink}
                 strokeWidth={sw * 0.5}
                 strokeLinejoin="round"

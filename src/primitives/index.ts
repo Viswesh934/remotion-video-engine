@@ -20,3 +20,15 @@ export type {
   StickExpression,
   StickAccessory,
 } from "./rigs/StickFigure";
+
+export { SpeechBubble } from "./props/SpeechBubble";
+export type { SpeechBubbleProps } from "./props/SpeechBubble";
+
+export { StatCard } from "./props/StatCard";
+export type { StatCardProps } from "./props/StatCard";
+
+export { SimpleBarChart } from "./props/SimpleBarChart";
+export type { SimpleBarChartProps, BarDatum } from "./props/SimpleBarChart";
+
+export { FlowArrow } from "./props/FlowArrow";
+export type { FlowArrowProps } from "./props/FlowArrow";

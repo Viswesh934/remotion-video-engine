@@ -9,6 +9,13 @@ export interface SafeZone {
   right: number;
 }
 
+export const DEFAULT_SHORTS_SAFE_ZONE: SafeZone = {
+  top: 0.1,
+  bottom: 0.18,
+  left: 0.06,
+  right: 0.12,
+};
+
 export interface GenrePalette {
   background: string;
   surface: string;
@@ -16,6 +23,7 @@ export interface GenrePalette {
   muted: string;
   accent: string;
   accentAlt: string;
+  highlight: string;
   danger: string;
   success: string;
   border: string;
