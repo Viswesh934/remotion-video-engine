@@ -1,0 +1,29 @@
+{
+  "beats": [
+    {
+      "id": "hook",
+      "text": "Ever like a post, refresh, and watch the number change? That's your app deciding which version of reality to show you.",
+      "pauseMs": 420
+    },
+    {
+      "id": "strong",
+      "text": "Strong consistency. Every screen must agree right away. Send fifty rupees at a bank, and every server syncs before replying.",
+      "pauseMs": 550
+    },
+    {
+      "id": "eventual",
+      "text": "Eventual consistency. Reply fast now, sync later. A like counter can be off by one for a second, and nobody cares.",
+      "pauseMs": 550
+    },
+    {
+      "id": "causal",
+      "text": "Causal consistency. Keep cause before effect. In a comment thread, a reply can never appear before the post it answers.",
+      "pauseMs": 550
+    },
+    {
+      "id": "summary",
+      "text": "Strong for money. Eventual for speed. Causal for order. Here is a question for you: which one should your chat app's typing indicator use?",
+      "pauseMs": 340
+    }
+  ]
+}

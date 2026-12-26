@@ -1,10 +1,13 @@
 import { Config } from "@remotion/cli/config";
 import { WebpackOverrideFn } from "@remotion/bundler";
 
-// Output settings
-Config.setVideoImageFormat("jpeg");
+// Output settings (crisp 2D text/diagrams for Shorts, Reels & X)
+Config.setVideoImageFormat("png");
 Config.setOverwriteOutput(true);
 Config.setCodec("h264");
+Config.setCrf(16);
+Config.setPixelFormat("yuv420p");
+Config.setAudioBitrate("256k");
 
 // Webpack overrides
 const webpackOverride: WebpackOverrideFn = (currentConfiguration) => {

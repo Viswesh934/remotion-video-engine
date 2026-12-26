@@ -2,6 +2,11 @@ import fs from "node:fs";
 import path from "node:path";
 import { filterScript, wrapSsml } from "../src/voice/filter";
 import { DEFAULT_VOICE_POOL, synthesizeWithPolly } from "../src/voice/polly";
+import {
+  DEFAULT_SPEND_LIMIT_USD,
+  readSpendLedger,
+  recordSpend,
+} from "../src/voice/spend";
 import type { TimelineBeat, VideoTimeline, WordMark } from "../src/voice/types";
 
 const getArg = (flag: string): string | undefined => {
@@ -17,7 +22,7 @@ const pickVoice = (requested: string | undefined, slug: string): string => {
   if (requested && requested !== "rotate") return requested;
   if (envVoice && requested !== "rotate") return envVoice;
 
-  // Deterministic rotation between Matthew and Arthur based on slug.
+  // Default to Matthew when no explicit voice or env var is provided.
   let hash = 0;
   for (let i = 0; i < slug.length; i += 1) {
     hash = (hash * 31 + slug.charCodeAt(i)) >>> 0;
@@ -47,8 +52,14 @@ const main = async () => {
     (getArg("--engine") ?? process.env.POLLY_ENGINE ?? "neural") === "standard"
       ? "standard"
       : "neural";
-  const rate = getArg("--rate") ?? process.env.POLLY_RATE ?? "105%";
+  const rate = getArg("--rate") ?? process.env.POLLY_RATE ?? "90%";
   const maxChars = Number(getArg("--max-chars") ?? 1200);
+  const spendLimit = Number(
+    getArg("--spend-limit") ??
+      process.env.POLLY_SPEND_LIMIT_USD ??
+      DEFAULT_SPEND_LIMIT_USD
+  );
+  const allowOverLimit = hasFlag("--allow-over-limit");
   const dryRun = hasFlag("--dry-run");
   const voiceId = pickVoice(getArg("--voice"), slug);
   const region = process.env.AWS_REGION ?? process.env.AWS_DEFAULT_REGION;
@@ -69,6 +80,18 @@ const main = async () => {
     console.log(`  - ${beat.id} (${beat.charCount}c): ${beat.spokenText}`);
   }
 
+  const ledger = readSpendLedger();
+  const projectedUsd = ledger.totalUsd + report.estimatedCostUsd[engine];
+  const pct = Math.min(999, (ledger.totalUsd / spendLimit) * 100);
+  console.log(
+    `[spend] $${ledger.totalUsd.toFixed(4)} / $${spendLimit.toFixed(2)} (${pct.toFixed(1)}%) | ${ledger.totalChars} billed chars so far`
+  );
+  if (projectedUsd >= spendLimit) {
+    console.warn(
+      `\n[warning] Local Polly spend tracker would reach $${projectedUsd.toFixed(4)} (limit: $${spendLimit.toFixed(2)}).`
+    );
+  }
+
   if (report.exceedsBudget) {
     throw new Error(
       `Script exceeds budget (${report.totalSpokenChars} > ${report.maxChars}). Trim script or pass --max-chars.`
@@ -78,6 +101,12 @@ const main = async () => {
   if (dryRun) {
     console.log("\n[dry-run] Stopped before any AWS API call ($0).\n");
     return;
+  }
+
+  if (projectedUsd >= spendLimit && !allowOverLimit) {
+    throw new Error(
+      `Stopped to avoid exceeding $${spendLimit.toFixed(2)} local spend limit. Pass --allow-over-limit to continue.`
+    );
   }
 
   const audioOutDir = path.resolve(process.cwd(), "public", "audio", slug);
@@ -100,7 +129,11 @@ const main = async () => {
       region,
     });
 
-    if (result.fromCache) cacheHits += 1;
+    if (result.fromCache) {
+      cacheHits += 1;
+    } else {
+      recordSpend(beat.charCount, engine);
+    }
 
     const fileName = `${beat.id}.mp3`;
     fs.writeFileSync(path.join(audioOutDir, fileName), result.audio);
@@ -148,8 +181,9 @@ const main = async () => {
   );
   fs.writeFileSync(timelinePath, JSON.stringify(timeline, null, 2), "utf8");
 
+  const updatedLedger = readSpendLedger();
   console.log(
-    `\n[done] Wrote ${path.relative(process.cwd(), timelinePath)} | ${cacheHits}/${report.beats.length} cache hits.\n`
+    `\n[done] Wrote ${path.relative(process.cwd(), timelinePath)} | ${cacheHits}/${report.beats.length} cache hits | total spend: $${updatedLedger.totalUsd.toFixed(4)} / $${spendLimit.toFixed(2)}.\n`
   );
 };
 

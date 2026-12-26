@@ -26,7 +26,7 @@ export const Headline: React.FC<HeadlineProps> = ({ text, accentText }) => {
     >
       <div
         style={{
-          marginTop: height * 0.035,
+          marginTop: height * 0.055,
           fontFamily: genre.typography.headingFont,
           fontWeight: genre.typography.headingWeight,
           fontSize: Math.round(width * 0.068),

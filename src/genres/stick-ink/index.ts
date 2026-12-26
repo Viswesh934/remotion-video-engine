@@ -52,7 +52,7 @@ export const stickInkGenre: GenreConfig = {
     captionWeight: 700,
   },
   captions: {
-    maxWordsPerLine: 3,
+    maxWordsPerLine: 8,
     yFraction: 0.72,
     style: "pill",
   },
@@ -64,6 +64,6 @@ export const stickInkGenre: GenreConfig = {
   },
   voice: {
     provider: "polly",
-    defaultRate: "105%",
+    defaultRate: "90%",
   },
 };
