@@ -41,10 +41,10 @@ export const DialogueScene: React.FC<DialogueSceneProps> = ({
       <AbsoluteFill
         style={{
           justifyContent: "center",
-          alignItems: "center",
+          alignItems: "flex-end",
           flexDirection: "row",
           gap: Math.round(width * 0.05),
-          paddingBottom: height * 0.08,
+          paddingBottom: height * 0.34,
         }}
       >
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 18 }}>

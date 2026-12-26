@@ -3,7 +3,7 @@ import React from "react";
 import { Composition } from "remotion";
 import { defaultGenre } from "./genres";
 import { msToFrames } from "./voice/types";
-import { StickInkPilot } from "./videos/_pilot";
+import { StickInkPilot, stickInkPilotSchema } from "./videos/_pilot";
 import { pilotTimeline } from "./videos/_pilot/script";
 
 export const RemotionRoot: React.FC = () => {
@@ -19,7 +19,8 @@ export const RemotionRoot: React.FC = () => {
         fps={defaultGenre.format.fps}
         width={defaultGenre.format.width}
         height={defaultGenre.format.height}
-        defaultProps={{ genreId: "stick-ink" }}
+        schema={stickInkPilotSchema}
+        defaultProps={{ genreId: "stick-ink" as const }}
       />
     </>
   );
