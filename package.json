@@ -6,6 +6,7 @@
   "license": "UNLICENSED",
   "private": true,
   "dependencies": {
+    "@aws-sdk/client-polly": "^3.1197.0",
     "@remotion/captions": "^4.0.459",
     "@remotion/cli": "4.0.459",
     "@remotion/google-fonts": "^4.0.459",
@@ -29,13 +30,16 @@
     "eslint": "9.19.0",
     "prettier": "3.8.1",
     "style-loader": "^4.0.0",
+    "tsx": "^4.23.16",
     "typescript": "5.9.3"
   },
   "scripts": {
     "dev": "remotion studio",
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
-    "lint": "eslint src && tsc"
+    "lint": "eslint src && tsc",
+    "voice:dry": "tsx scripts/synthesize.ts --dry-run",
+    "voice:synth": "tsx scripts/synthesize.ts"
   },
   "sideEffects": [
     "*.css"

@@ -1,0 +1,18 @@
+{
+  "beats": [
+    {
+      "id": "hook",
+      "text": "Why does printing money [zoom in] make your coffee cost more?",
+      "pauseMs": 220
+    },
+    {
+      "id": "twist",
+      "text": "Wait... more cash chases the exact same cup.",
+      "pauseMs": 220
+    },
+    {
+      "id": "punch",
+      "text": "Your salary stayed flat. [pause 250ms] Prices didn't."
+    }
+  ]
+}

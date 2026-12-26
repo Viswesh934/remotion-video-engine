@@ -20,7 +20,7 @@ export const RemotionRoot: React.FC = () => {
         width={defaultGenre.format.width}
         height={defaultGenre.format.height}
         schema={stickInkPilotSchema}
-        defaultProps={{ genreId: "stick-ink" }}
+        defaultProps={{ genreId: "stick-ink" as const }}
       />
     </>
   );
