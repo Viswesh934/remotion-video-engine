@@ -47,7 +47,7 @@ export const blueprintLightGenre: GenreConfig = {
     captionWeight: 700,
   },
   captions: {
-    maxWordsPerLine: 3,
+    maxWordsPerLine: 8,
     yFraction: 0.72,
     style: "pill",
   },
@@ -59,6 +59,6 @@ export const blueprintLightGenre: GenreConfig = {
   },
   voice: {
     provider: "polly",
-    defaultRate: "105%",
+    defaultRate: "90%",
   },
 };

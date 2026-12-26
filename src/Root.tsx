@@ -1,14 +1,39 @@
 import "./index.css";
 import React from "react";
-import { Composition } from "remotion";
+import { Composition, Still } from "remotion";
 import { defaultGenre } from "./genres";
 import { msToFrames } from "./voice/types";
+import {
+  ConsistencyModels,
+  consistencyModelsSchema,
+} from "./videos/consistency-models";
+import { ConsistencyModelsThumb } from "./videos/consistency-models/thumbnail";
+import { consistencyTimeline } from "./videos/consistency-models/script";
 import { StickInkPilot, stickInkPilotSchema } from "./videos/_pilot";
 import { pilotTimeline } from "./videos/_pilot/script";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="ConsistencyModels"
+        component={ConsistencyModels}
+        durationInFrames={msToFrames(
+          consistencyTimeline.durationMs,
+          defaultGenre.format.fps
+        )}
+        fps={defaultGenre.format.fps}
+        width={defaultGenre.format.width}
+        height={defaultGenre.format.height}
+        schema={consistencyModelsSchema}
+        defaultProps={{ genreId: "editorial-paper" as const }}
+      />
+      <Still
+        id="ConsistencyModelsThumb"
+        component={ConsistencyModelsThumb}
+        width={defaultGenre.format.width}
+        height={defaultGenre.format.height}
+      />
       <Composition
         id="StickInkPilot"
         component={StickInkPilot}
@@ -20,7 +45,7 @@ export const RemotionRoot: React.FC = () => {
         width={defaultGenre.format.width}
         height={defaultGenre.format.height}
         schema={stickInkPilotSchema}
-        defaultProps={{ genreId: "stick-ink" as const }}
+        defaultProps={{ genreId: "stick-ink" }}
       />
     </>
   );

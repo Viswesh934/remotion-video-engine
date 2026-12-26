@@ -13,6 +13,9 @@ export type { CaptionsProps } from "./Captions";
 export { BeatAudio } from "./BeatAudio";
 export type { BeatAudioProps } from "./BeatAudio";
 
+export { SceneTransition } from "./SceneTransition";
+export type { SceneTransitionProps } from "./SceneTransition";
+
 export { MediaInsert } from "./MediaInsert";
 export type { MediaInsertProps } from "./MediaInsert";
 

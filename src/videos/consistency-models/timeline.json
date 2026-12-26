@@ -1,0 +1,573 @@
+{
+  "fps": 30,
+  "durationMs": 42735,
+  "beats": [
+    {
+      "id": "hook",
+      "text": "Ever like a post, refresh, and watch the number change? That's your app deciding which version of reality to show you.",
+      "startMs": 120,
+      "endMs": 7269,
+      "audioSrc": "audio/consistency-models/hook.mp3"
+    },
+    {
+      "id": "strong",
+      "text": "Strong consistency. Every screen must agree right away. Send fifty rupees at a bank, and every server syncs before replying.",
+      "startMs": 7689,
+      "endMs": 15726,
+      "audioSrc": "audio/consistency-models/strong.mp3"
+    },
+    {
+      "id": "eventual",
+      "text": "Eventual consistency. Reply fast now, sync later. A like counter can be off by one for a second, and nobody cares.",
+      "startMs": 16276,
+      "endMs": 24447,
+      "audioSrc": "audio/consistency-models/eventual.mp3"
+    },
+    {
+      "id": "causal",
+      "text": "Causal consistency. Keep cause before effect. In a comment thread, a reply can never appear before the post it answers.",
+      "startMs": 24997,
+      "endMs": 32726,
+      "audioSrc": "audio/consistency-models/causal.mp3"
+    },
+    {
+      "id": "summary",
+      "text": "Strong for money. Eventual for speed. Causal for order. Here is a question for you: which one should your chat app's typing indicator use?",
+      "startMs": 33276,
+      "endMs": 42145,
+      "audioSrc": "audio/consistency-models/summary.mp3"
+    }
+  ],
+  "words": [
+    {
+      "word": "Ever",
+      "startMs": 145,
+      "endMs": 394
+    },
+    {
+      "word": "like",
+      "startMs": 394,
+      "endMs": 630
+    },
+    {
+      "word": "a",
+      "startMs": 630,
+      "endMs": 690
+    },
+    {
+      "word": "post",
+      "startMs": 686,
+      "endMs": 1431
+    },
+    {
+      "word": "refresh",
+      "startMs": 1431,
+      "endMs": 2261
+    },
+    {
+      "word": "and",
+      "startMs": 2261,
+      "endMs": 2441
+    },
+    {
+      "word": "watch",
+      "startMs": 2441,
+      "endMs": 2705
+    },
+    {
+      "word": "the",
+      "startMs": 2705,
+      "endMs": 2802
+    },
+    {
+      "word": "number",
+      "startMs": 2802,
+      "endMs": 3079
+    },
+    {
+      "word": "change",
+      "startMs": 3079,
+      "endMs": 4076
+    },
+    {
+      "word": "That's",
+      "startMs": 4076,
+      "endMs": 4311
+    },
+    {
+      "word": "your",
+      "startMs": 4311,
+      "endMs": 4478
+    },
+    {
+      "word": "app",
+      "startMs": 4478,
+      "endMs": 4672
+    },
+    {
+      "word": "deciding",
+      "startMs": 4672,
+      "endMs": 5213
+    },
+    {
+      "word": "which",
+      "startMs": 5213,
+      "endMs": 5449
+    },
+    {
+      "word": "version",
+      "startMs": 5449,
+      "endMs": 5796
+    },
+    {
+      "word": "of",
+      "startMs": 5796,
+      "endMs": 5949
+    },
+    {
+      "word": "reality",
+      "startMs": 5949,
+      "endMs": 6407
+    },
+    {
+      "word": "to",
+      "startMs": 6407,
+      "endMs": 6531
+    },
+    {
+      "word": "show",
+      "startMs": 6531,
+      "endMs": 6809
+    },
+    {
+      "word": "you",
+      "startMs": 6809,
+      "endMs": 7129
+    },
+    {
+      "word": "Strong",
+      "startMs": 7714,
+      "endMs": 8144
+    },
+    {
+      "word": "consistency",
+      "startMs": 8144,
+      "endMs": 9433
+    },
+    {
+      "word": "Every",
+      "startMs": 9433,
+      "endMs": 9724
+    },
+    {
+      "word": "screen",
+      "startMs": 9724,
+      "endMs": 10099
+    },
+    {
+      "word": "must",
+      "startMs": 10099,
+      "endMs": 10362
+    },
+    {
+      "word": "agree",
+      "startMs": 10362,
+      "endMs": 10626
+    },
+    {
+      "word": "right",
+      "startMs": 10626,
+      "endMs": 10848
+    },
+    {
+      "word": "away",
+      "startMs": 10848,
+      "endMs": 11816
+    },
+    {
+      "word": "Send",
+      "startMs": 11816,
+      "endMs": 12149
+    },
+    {
+      "word": "fifty",
+      "startMs": 12149,
+      "endMs": 12482
+    },
+    {
+      "word": "rupees",
+      "startMs": 12482,
+      "endMs": 12996
+    },
+    {
+      "word": "at",
+      "startMs": 12996,
+      "endMs": 13065
+    },
+    {
+      "word": "a",
+      "startMs": 13065,
+      "endMs": 13125
+    },
+    {
+      "word": "bank",
+      "startMs": 13120,
+      "endMs": 13781
+    },
+    {
+      "word": "and",
+      "startMs": 13781,
+      "endMs": 13948
+    },
+    {
+      "word": "every",
+      "startMs": 13948,
+      "endMs": 14156
+    },
+    {
+      "word": "server",
+      "startMs": 14156,
+      "endMs": 14530
+    },
+    {
+      "word": "syncs",
+      "startMs": 14530,
+      "endMs": 14933
+    },
+    {
+      "word": "before",
+      "startMs": 14933,
+      "endMs": 15266
+    },
+    {
+      "word": "replying",
+      "startMs": 15266,
+      "endMs": 15586
+    },
+    {
+      "word": "Eventual",
+      "startMs": 16301,
+      "endMs": 16869
+    },
+    {
+      "word": "consistency",
+      "startMs": 16869,
+      "endMs": 18226
+    },
+    {
+      "word": "Reply",
+      "startMs": 18226,
+      "endMs": 18643
+    },
+    {
+      "word": "fast",
+      "startMs": 18643,
+      "endMs": 19003
+    },
+    {
+      "word": "now",
+      "startMs": 19003,
+      "endMs": 19608
+    },
+    {
+      "word": "sync",
+      "startMs": 19608,
+      "endMs": 19928
+    },
+    {
+      "word": "later",
+      "startMs": 19928,
+      "endMs": 20813
+    },
+    {
+      "word": "A",
+      "startMs": 20813,
+      "endMs": 20882
+    },
+    {
+      "word": "like",
+      "startMs": 20882,
+      "endMs": 21146
+    },
+    {
+      "word": "counter",
+      "startMs": 21146,
+      "endMs": 21479
+    },
+    {
+      "word": "can",
+      "startMs": 21479,
+      "endMs": 21673
+    },
+    {
+      "word": "be",
+      "startMs": 21673,
+      "endMs": 21826
+    },
+    {
+      "word": "off",
+      "startMs": 21826,
+      "endMs": 22048
+    },
+    {
+      "word": "by",
+      "startMs": 22048,
+      "endMs": 22256
+    },
+    {
+      "word": "one",
+      "startMs": 22256,
+      "endMs": 22547
+    },
+    {
+      "word": "for",
+      "startMs": 22547,
+      "endMs": 22727
+    },
+    {
+      "word": "a",
+      "startMs": 22727,
+      "endMs": 22787
+    },
+    {
+      "word": "second",
+      "startMs": 22783,
+      "endMs": 23502
+    },
+    {
+      "word": "and",
+      "startMs": 23502,
+      "endMs": 23641
+    },
+    {
+      "word": "nobody",
+      "startMs": 23641,
+      "endMs": 23987
+    },
+    {
+      "word": "cares",
+      "startMs": 23987,
+      "endMs": 24307
+    },
+    {
+      "word": "Causal",
+      "startMs": 25022,
+      "endMs": 25438
+    },
+    {
+      "word": "consistency",
+      "startMs": 25438,
+      "endMs": 26754
+    },
+    {
+      "word": "Keep",
+      "startMs": 26754,
+      "endMs": 27004
+    },
+    {
+      "word": "cause",
+      "startMs": 27004,
+      "endMs": 27365
+    },
+    {
+      "word": "before",
+      "startMs": 27365,
+      "endMs": 27740
+    },
+    {
+      "word": "effect",
+      "startMs": 27740,
+      "endMs": 28694
+    },
+    {
+      "word": "In",
+      "startMs": 28694,
+      "endMs": 28819
+    },
+    {
+      "word": "a",
+      "startMs": 28819,
+      "endMs": 28879
+    },
+    {
+      "word": "comment",
+      "startMs": 28874,
+      "endMs": 29305
+    },
+    {
+      "word": "thread",
+      "startMs": 29305,
+      "endMs": 30004
+    },
+    {
+      "word": "a",
+      "startMs": 30004,
+      "endMs": 30087
+    },
+    {
+      "word": "reply",
+      "startMs": 30087,
+      "endMs": 30545
+    },
+    {
+      "word": "can",
+      "startMs": 30545,
+      "endMs": 30712
+    },
+    {
+      "word": "never",
+      "startMs": 30712,
+      "endMs": 31031
+    },
+    {
+      "word": "appear",
+      "startMs": 31031,
+      "endMs": 31392
+    },
+    {
+      "word": "before",
+      "startMs": 31392,
+      "endMs": 31738
+    },
+    {
+      "word": "the",
+      "startMs": 31738,
+      "endMs": 31836
+    },
+    {
+      "word": "post",
+      "startMs": 31836,
+      "endMs": 32196
+    },
+    {
+      "word": "it",
+      "startMs": 32196,
+      "endMs": 32266
+    },
+    {
+      "word": "answers",
+      "startMs": 32266,
+      "endMs": 32586
+    },
+    {
+      "word": "Strong",
+      "startMs": 33301,
+      "endMs": 33717
+    },
+    {
+      "word": "for",
+      "startMs": 33717,
+      "endMs": 33842
+    },
+    {
+      "word": "money",
+      "startMs": 33842,
+      "endMs": 34727
+    },
+    {
+      "word": "Eventual",
+      "startMs": 34727,
+      "endMs": 35282
+    },
+    {
+      "word": "for",
+      "startMs": 35282,
+      "endMs": 35448
+    },
+    {
+      "word": "speed",
+      "startMs": 35448,
+      "endMs": 36458
+    },
+    {
+      "word": "Causal",
+      "startMs": 36458,
+      "endMs": 36875
+    },
+    {
+      "word": "for",
+      "startMs": 36875,
+      "endMs": 37110
+    },
+    {
+      "word": "order",
+      "startMs": 37110,
+      "endMs": 37955
+    },
+    {
+      "word": "Here",
+      "startMs": 37955,
+      "endMs": 38163
+    },
+    {
+      "word": "is",
+      "startMs": 38163,
+      "endMs": 38288
+    },
+    {
+      "word": "a",
+      "startMs": 38288,
+      "endMs": 38348
+    },
+    {
+      "word": "question",
+      "startMs": 38330,
+      "endMs": 38788
+    },
+    {
+      "word": "for",
+      "startMs": 38788,
+      "endMs": 38954
+    },
+    {
+      "word": "you",
+      "startMs": 38954,
+      "endMs": 39437
+    },
+    {
+      "word": "which",
+      "startMs": 39437,
+      "endMs": 39645
+    },
+    {
+      "word": "one",
+      "startMs": 39645,
+      "endMs": 39923
+    },
+    {
+      "word": "should",
+      "startMs": 39923,
+      "endMs": 40131
+    },
+    {
+      "word": "your",
+      "startMs": 40131,
+      "endMs": 40242
+    },
+    {
+      "word": "chat",
+      "startMs": 40242,
+      "endMs": 40589
+    },
+    {
+      "word": "app's",
+      "startMs": 40589,
+      "endMs": 40866
+    },
+    {
+      "word": "typing",
+      "startMs": 40866,
+      "endMs": 41269
+    },
+    {
+      "word": "indicator",
+      "startMs": 41269,
+      "endMs": 41685
+    },
+    {
+      "word": "use",
+      "startMs": 41685,
+      "endMs": 42005
+    }
+  ]
+}

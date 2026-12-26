@@ -7,8 +7,8 @@ import {
 import { computeCacheKey, readCache, writeCache } from "./cache";
 import type { WordMark } from "./types";
 
-/** Default neutral rotation pool for A/B testing Shorts retention. */
-export const DEFAULT_VOICE_POOL = ["Matthew", "Arthur"] as const;
+/** Default neutral voice for Shorts narration (override via POLLY_VOICE_ID or --voice). */
+export const DEFAULT_VOICE_POOL = ["Matthew"] as const;
 
 export interface SynthesisRequest {
   ssml: string;
@@ -46,6 +46,17 @@ const streamToBuffer = async (body: unknown): Promise<Buffer> => {
   return Buffer.concat(chunks);
 };
 
+const decodeXmlEntities = (value: string): string =>
+  value
+    .replace(/&apos;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&");
+
+const stripSsmlAndDecode = (value: string): string =>
+  decodeXmlEntities(value.replace(/<[^>]+>/g, "")).trim();
+
 const parseSpeechMarks = (raw: string): WordMark[] => {
   const lines = raw
     .split(/\r?\n/)
@@ -54,7 +65,9 @@ const parseSpeechMarks = (raw: string): WordMark[] => {
 
   const rawMarks: PollyWordMark[] = lines
     .map((line) => JSON.parse(line) as PollyWordMark)
-    .filter((mark) => mark.type === "word");
+    .filter((mark) => mark.type === "word")
+    .map((mark) => ({ ...mark, value: stripSsmlAndDecode(mark.value) }))
+    .filter((mark) => mark.value.length > 0);
 
   return rawMarks.map((mark, idx) => {
     const next = rawMarks[idx + 1];

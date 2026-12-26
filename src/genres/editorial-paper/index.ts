@@ -52,7 +52,7 @@ export const editorialPaperGenre: GenreConfig = {
     captionWeight: 700,
   },
   captions: {
-    maxWordsPerLine: 4,
+    maxWordsPerLine: 8,
     yFraction: 0.72,
     style: "underline",
   },
@@ -64,6 +64,6 @@ export const editorialPaperGenre: GenreConfig = {
   },
   voice: {
     provider: "polly",
-    defaultRate: "100%",
+    defaultRate: "90%",
   },
 };
