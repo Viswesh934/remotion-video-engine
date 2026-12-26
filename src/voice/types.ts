@@ -9,6 +9,8 @@ export interface TimelineBeat {
   text: string;
   startMs: number;
   endMs: number;
+  /** Relative path under public/ (e.g. "audio/_pilot/hook.mp3") once synthesized */
+  audioSrc?: string;
 }
 
 export interface VideoTimeline {
@@ -40,7 +42,11 @@ export const estimateTimeline = (
   let cursor = 120;
 
   for (const beat of beats) {
-    const tokens = beat.text.trim().split(/\s+/).filter(Boolean);
+    const cleaned = beat.text
+      .replace(/\[[^\]]*\]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    const tokens = cleaned.split(/\s+/).filter(Boolean);
     const beatStart = cursor;
     for (const token of tokens) {
       words.push({ word: token, startMs: cursor, endMs: cursor + msPerWord });
@@ -48,7 +54,7 @@ export const estimateTimeline = (
     }
     timedBeats.push({
       id: beat.id,
-      text: beat.text,
+      text: cleaned,
       startMs: beatStart,
       endMs: cursor,
     });

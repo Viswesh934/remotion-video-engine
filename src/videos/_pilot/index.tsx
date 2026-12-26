@@ -2,7 +2,7 @@ import React from "react";
 import { Sequence, useVideoConfig } from "remotion";
 import { z } from "zod";
 import { getGenre } from "../../genres";
-import { Captions, Frame, GenreProvider } from "../../primitives";
+import { BeatAudio, Captions, Frame, GenreProvider } from "../../primitives";
 import { DialogueScene, Headline, SoloScene, StatScene } from "../../scenes";
 import { msToFrames } from "../../voice/types";
 import { pilotTimeline } from "./script";
@@ -82,6 +82,7 @@ export const StickInkPilot: React.FC<StickInkPilotProps> = ({
           />
         </Sequence>
 
+        <BeatAudio beats={pilotTimeline.beats} />
         <Captions words={pilotTimeline.words} />
       </Frame>
     </GenreProvider>

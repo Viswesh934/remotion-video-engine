@@ -10,6 +10,9 @@ export type { CameraProps } from "./Camera";
 export { Captions } from "./Captions";
 export type { CaptionsProps } from "./Captions";
 
+export { BeatAudio } from "./BeatAudio";
+export type { BeatAudioProps } from "./BeatAudio";
+
 export { MediaInsert } from "./MediaInsert";
 export type { MediaInsertProps } from "./MediaInsert";
 
