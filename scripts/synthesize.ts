@@ -122,6 +122,7 @@ const main = async () => {
       text: beat.spokenText,
       startMs: beatStart,
       endMs: beatStart + beatDuration,
+      audioSrc: `audio/${slug}/${fileName}`,
     });
     allWords.push(...shiftedWords);
     cursorMs = beatStart + beatDuration + rawPause;

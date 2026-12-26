@@ -1,10 +1,7 @@
 import { estimateTimeline } from "../../voice/types";
+import rawScript from "./script.json";
 
-export const PILOT_BEATS = [
-  { id: "hook", text: "Why does printing money make your coffee cost more?" },
-  { id: "twist", text: "More cash chases the exact same cup." },
-  { id: "punch", text: "Your salary stayed flat. Prices didn't." },
-];
+export const PILOT_BEATS = rawScript.beats;
 
 export const pilotTimeline = estimateTimeline(PILOT_BEATS, {
   fps: 30,
