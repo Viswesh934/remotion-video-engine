@@ -51,6 +51,10 @@ coverage
 # Voice synthesis cache & generated audio
 .voice-cache/
 public/audio/
+public/images/
+
+# Local disposable video scratch folders (kept on disk for slicing/reuse)
+src/videos/cyber-attacks-2026/
 
 # Ignore the output video from Git but not videos you import into src/
 out/*.mp4
