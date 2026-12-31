@@ -10,16 +10,19 @@ export type {
 export { stickInkGenre } from "./stick-ink";
 export { editorialPaperGenre } from "./editorial-paper";
 export { blueprintLightGenre } from "./blueprint-light";
+export { investigationBoardGenre } from "./investigation-board";
 
 import { stickInkGenre } from "./stick-ink";
 import { editorialPaperGenre } from "./editorial-paper";
 import { blueprintLightGenre } from "./blueprint-light";
+import { investigationBoardGenre } from "./investigation-board";
 import type { GenreConfig } from "./types";
 
 export const genres: Record<string, GenreConfig> = {
   [stickInkGenre.id]: stickInkGenre,
   [editorialPaperGenre.id]: editorialPaperGenre,
   [blueprintLightGenre.id]: blueprintLightGenre,
+  [investigationBoardGenre.id]: investigationBoardGenre,
 };
 
 export const defaultGenre: GenreConfig = stickInkGenre;

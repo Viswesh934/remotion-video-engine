@@ -149,7 +149,7 @@ export const Captions: React.FC<CaptionsProps> = ({
   if (!activeChunk) return null;
 
   const { palette, typography, captions, format } = genre;
-  const fontSize = Math.round(width * 0.044);
+  const fontSize = Math.round(Math.min(width, height) * 0.044);
   const leftPad = width * format.safeZone.left;
   const rightPad = width * format.safeZone.right;
 
