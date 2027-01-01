@@ -9,6 +9,9 @@ import {
 } from "./videos/consistency-models";
 import { ConsistencyModelsThumb } from "./videos/consistency-models/thumbnail";
 import { consistencyTimeline } from "./videos/consistency-models/script";
+import { HashEncodeEncrypt } from "./videos/hash-encode-encrypt";
+import { HashEncodeEncryptThumb } from "./videos/hash-encode-encrypt/thumbnail";
+import { hashTimeline } from "./videos/hash-encode-encrypt/script";
 import { StickInkPilot, stickInkPilotSchema } from "./videos/_pilot";
 import { pilotTimeline } from "./videos/_pilot/script";
 
@@ -33,6 +36,20 @@ export const RemotionRoot: React.FC = () => {
         component={ConsistencyModelsThumb}
         width={defaultGenre.format.width}
         height={defaultGenre.format.height}
+      />
+      <Composition
+        id="HashEncodeEncrypt"
+        component={HashEncodeEncrypt}
+        durationInFrames={msToFrames(hashTimeline.durationMs, 30)}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Still
+        id="HashEncodeEncryptThumb"
+        component={HashEncodeEncryptThumb}
+        width={1080}
+        height={1920}
       />
       <Composition
         id="StickInkPilot"

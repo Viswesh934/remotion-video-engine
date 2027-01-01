@@ -1,0 +1,818 @@
+{
+  "fps": 30,
+  "durationMs": 59561,
+  "beats": [
+    {
+      "id": "hook",
+      "text": "Most people are confused between encoding, encryption, and hashing. They all turn your text into weird-looking data, so it feels like the same thing. It is not.",
+      "startMs": 120,
+      "endMs": 9933,
+      "audioSrc": "audio/hash-encode-encrypt/hook.wav"
+    },
+    {
+      "id": "encode",
+      "text": "Encoding is not for security. You just change how data is written so a system can send or read it properly. No secret key, anyone can reverse it back.",
+      "startMs": 10383,
+      "endMs": 20495,
+      "audioSrc": "audio/hash-encode-encrypt/encode.wav"
+    },
+    {
+      "id": "encrypt",
+      "text": "Encryption is for hiding data. You lock your message with a key so nobody else can read it. Without that exact key, nobody gets the original text back.",
+      "startMs": 22195,
+      "endMs": 31880,
+      "audioSrc": "audio/hash-encode-encrypt/encrypt.wav"
+    },
+    {
+      "id": "hash",
+      "text": "Hashing is strictly one-way. You turn data into a short code you can never undo. To check a password later, the app runs it again and sees if both codes match.",
+      "startMs": 33580,
+      "endMs": 44012,
+      "audioSrc": "audio/hash-encode-encrypt/hash.wav"
+    },
+    {
+      "id": "summary",
+      "text": "Easy way to remember. Encoding is reformat. Encryption is lock. Hashing is a one-way match. So if an app ever emails you your real password in plain text, tell me in the comments what they skipped.",
+      "startMs": 45712,
+      "endMs": 58661,
+      "audioSrc": "audio/hash-encode-encrypt/summary.wav"
+    }
+  ],
+  "words": [
+    {
+      "word": "Most",
+      "startMs": 120,
+      "endMs": 380
+    },
+    {
+      "word": "people",
+      "startMs": 380,
+      "endMs": 720
+    },
+    {
+      "word": "are",
+      "startMs": 720,
+      "endMs": 920
+    },
+    {
+      "word": "confused",
+      "startMs": 920,
+      "endMs": 1340
+    },
+    {
+      "word": "between",
+      "startMs": 1340,
+      "endMs": 1820
+    },
+    {
+      "word": "encoding,",
+      "startMs": 1820,
+      "endMs": 2380
+    },
+    {
+      "word": "encryption,",
+      "startMs": 2780,
+      "endMs": 3140
+    },
+    {
+      "word": "and",
+      "startMs": 3520,
+      "endMs": 3600
+    },
+    {
+      "word": "hashing.",
+      "startMs": 3600,
+      "endMs": 4020
+    },
+    {
+      "word": "They",
+      "startMs": 4600,
+      "endMs": 4800
+    },
+    {
+      "word": "all",
+      "startMs": 4800,
+      "endMs": 5000
+    },
+    {
+      "word": "turn",
+      "startMs": 5000,
+      "endMs": 5200
+    },
+    {
+      "word": "your",
+      "startMs": 5200,
+      "endMs": 5380
+    },
+    {
+      "word": "text",
+      "startMs": 5380,
+      "endMs": 5660
+    },
+    {
+      "word": "into",
+      "startMs": 5660,
+      "endMs": 5880
+    },
+    {
+      "word": "weird",
+      "startMs": 5880,
+      "endMs": 6200
+    },
+    {
+      "word": "looking",
+      "startMs": 6200,
+      "endMs": 6500
+    },
+    {
+      "word": "data,",
+      "startMs": 6500,
+      "endMs": 6880
+    },
+    {
+      "word": "so",
+      "startMs": 7200,
+      "endMs": 7380
+    },
+    {
+      "word": "it",
+      "startMs": 7380,
+      "endMs": 7500
+    },
+    {
+      "word": "feels",
+      "startMs": 7500,
+      "endMs": 7700
+    },
+    {
+      "word": "like",
+      "startMs": 7700,
+      "endMs": 7920
+    },
+    {
+      "word": "the",
+      "startMs": 7920,
+      "endMs": 8080
+    },
+    {
+      "word": "same",
+      "startMs": 8080,
+      "endMs": 8300
+    },
+    {
+      "word": "thing.",
+      "startMs": 8300,
+      "endMs": 8580
+    },
+    {
+      "word": "It",
+      "startMs": 9000,
+      "endMs": 9300
+    },
+    {
+      "word": "is",
+      "startMs": 9300,
+      "endMs": 9440
+    },
+    {
+      "word": "not.",
+      "startMs": 9440,
+      "endMs": 9660
+    },
+    {
+      "word": "and",
+      "startMs": 10383,
+      "endMs": 10523
+    },
+    {
+      "word": "coding",
+      "startMs": 10523,
+      "endMs": 10823
+    },
+    {
+      "word": "is",
+      "startMs": 10823,
+      "endMs": 11143
+    },
+    {
+      "word": "not",
+      "startMs": 11143,
+      "endMs": 11343
+    },
+    {
+      "word": "for",
+      "startMs": 11343,
+      "endMs": 11543
+    },
+    {
+      "word": "security.",
+      "startMs": 11543,
+      "endMs": 12063
+    },
+    {
+      "word": "You",
+      "startMs": 12543,
+      "endMs": 12703
+    },
+    {
+      "word": "just",
+      "startMs": 12703,
+      "endMs": 12883
+    },
+    {
+      "word": "change",
+      "startMs": 12883,
+      "endMs": 13163
+    },
+    {
+      "word": "how",
+      "startMs": 13163,
+      "endMs": 13423
+    },
+    {
+      "word": "data",
+      "startMs": 13423,
+      "endMs": 13703
+    },
+    {
+      "word": "is",
+      "startMs": 13703,
+      "endMs": 14023
+    },
+    {
+      "word": "written",
+      "startMs": 14023,
+      "endMs": 14303
+    },
+    {
+      "word": "so",
+      "startMs": 14303,
+      "endMs": 14603
+    },
+    {
+      "word": "a",
+      "startMs": 14603,
+      "endMs": 14723
+    },
+    {
+      "word": "system",
+      "startMs": 14723,
+      "endMs": 15083
+    },
+    {
+      "word": "can",
+      "startMs": 15083,
+      "endMs": 15303
+    },
+    {
+      "word": "send",
+      "startMs": 15303,
+      "endMs": 15643
+    },
+    {
+      "word": "or",
+      "startMs": 15643,
+      "endMs": 15983
+    },
+    {
+      "word": "read",
+      "startMs": 15983,
+      "endMs": 16263
+    },
+    {
+      "word": "it",
+      "startMs": 16263,
+      "endMs": 16403
+    },
+    {
+      "word": "properly.",
+      "startMs": 16403,
+      "endMs": 16843
+    },
+    {
+      "word": "No",
+      "startMs": 17543,
+      "endMs": 17803
+    },
+    {
+      "word": "secret",
+      "startMs": 17803,
+      "endMs": 18203
+    },
+    {
+      "word": "key,",
+      "startMs": 18203,
+      "endMs": 18503
+    },
+    {
+      "word": "anyone",
+      "startMs": 18943,
+      "endMs": 19243
+    },
+    {
+      "word": "can",
+      "startMs": 19243,
+      "endMs": 19483
+    },
+    {
+      "word": "reverse",
+      "startMs": 19483,
+      "endMs": 19843
+    },
+    {
+      "word": "it",
+      "startMs": 19843,
+      "endMs": 20003
+    },
+    {
+      "word": "back.",
+      "startMs": 20003,
+      "endMs": 20303
+    },
+    {
+      "word": "Encryption",
+      "startMs": 22195,
+      "endMs": 22735
+    },
+    {
+      "word": "is",
+      "startMs": 22735,
+      "endMs": 22975
+    },
+    {
+      "word": "for",
+      "startMs": 22975,
+      "endMs": 23155
+    },
+    {
+      "word": "hiding",
+      "startMs": 23155,
+      "endMs": 23435
+    },
+    {
+      "word": "data.",
+      "startMs": 23435,
+      "endMs": 23835
+    },
+    {
+      "word": "You",
+      "startMs": 24315,
+      "endMs": 24535
+    },
+    {
+      "word": "lock",
+      "startMs": 24535,
+      "endMs": 24715
+    },
+    {
+      "word": "your",
+      "startMs": 24715,
+      "endMs": 24935
+    },
+    {
+      "word": "message",
+      "startMs": 24935,
+      "endMs": 25235
+    },
+    {
+      "word": "with",
+      "startMs": 25235,
+      "endMs": 25515
+    },
+    {
+      "word": "a",
+      "startMs": 25515,
+      "endMs": 25655
+    },
+    {
+      "word": "key",
+      "startMs": 25655,
+      "endMs": 25875
+    },
+    {
+      "word": "so",
+      "startMs": 25875,
+      "endMs": 26195
+    },
+    {
+      "word": "nobody",
+      "startMs": 26195,
+      "endMs": 26555
+    },
+    {
+      "word": "else",
+      "startMs": 26555,
+      "endMs": 26895
+    },
+    {
+      "word": "can",
+      "startMs": 26895,
+      "endMs": 27095
+    },
+    {
+      "word": "read",
+      "startMs": 27095,
+      "endMs": 27295
+    },
+    {
+      "word": "it.",
+      "startMs": 27295,
+      "endMs": 27575
+    },
+    {
+      "word": "Without",
+      "startMs": 27955,
+      "endMs": 28315
+    },
+    {
+      "word": "that",
+      "startMs": 28315,
+      "endMs": 28555
+    },
+    {
+      "word": "exact",
+      "startMs": 28555,
+      "endMs": 28915
+    },
+    {
+      "word": "key,",
+      "startMs": 28915,
+      "endMs": 29355
+    },
+    {
+      "word": "nobody",
+      "startMs": 29835,
+      "endMs": 30115
+    },
+    {
+      "word": "gets",
+      "startMs": 30115,
+      "endMs": 30355
+    },
+    {
+      "word": "the",
+      "startMs": 30355,
+      "endMs": 30595
+    },
+    {
+      "word": "original",
+      "startMs": 30595,
+      "endMs": 30935
+    },
+    {
+      "word": "text",
+      "startMs": 30935,
+      "endMs": 31355
+    },
+    {
+      "word": "back.",
+      "startMs": 31355,
+      "endMs": 31635
+    },
+    {
+      "word": "hashing",
+      "startMs": 33580,
+      "endMs": 34100
+    },
+    {
+      "word": "is",
+      "startMs": 34100,
+      "endMs": 34240
+    },
+    {
+      "word": "strictly",
+      "startMs": 34240,
+      "endMs": 34600
+    },
+    {
+      "word": "one",
+      "startMs": 34600,
+      "endMs": 34860
+    },
+    {
+      "word": "way.",
+      "startMs": 34860,
+      "endMs": 35080
+    },
+    {
+      "word": "You",
+      "startMs": 35720,
+      "endMs": 35780
+    },
+    {
+      "word": "turn",
+      "startMs": 35780,
+      "endMs": 36000
+    },
+    {
+      "word": "data",
+      "startMs": 36000,
+      "endMs": 36360
+    },
+    {
+      "word": "into",
+      "startMs": 36360,
+      "endMs": 36620
+    },
+    {
+      "word": "a",
+      "startMs": 36620,
+      "endMs": 36780
+    },
+    {
+      "word": "short",
+      "startMs": 36780,
+      "endMs": 37040
+    },
+    {
+      "word": "code",
+      "startMs": 37040,
+      "endMs": 37440
+    },
+    {
+      "word": "you",
+      "startMs": 37440,
+      "endMs": 37680
+    },
+    {
+      "word": "can",
+      "startMs": 37680,
+      "endMs": 37820
+    },
+    {
+      "word": "never",
+      "startMs": 37820,
+      "endMs": 38140
+    },
+    {
+      "word": "undo.",
+      "startMs": 38140,
+      "endMs": 38540
+    },
+    {
+      "word": "To",
+      "startMs": 39180,
+      "endMs": 39360
+    },
+    {
+      "word": "check",
+      "startMs": 39360,
+      "endMs": 39560
+    },
+    {
+      "word": "a",
+      "startMs": 39560,
+      "endMs": 39680
+    },
+    {
+      "word": "password",
+      "startMs": 39680,
+      "endMs": 40040
+    },
+    {
+      "word": "later,",
+      "startMs": 40040,
+      "endMs": 40420
+    },
+    {
+      "word": "the",
+      "startMs": 40700,
+      "endMs": 40900
+    },
+    {
+      "word": "app",
+      "startMs": 40900,
+      "endMs": 41140
+    },
+    {
+      "word": "runs",
+      "startMs": 41140,
+      "endMs": 41340
+    },
+    {
+      "word": "it",
+      "startMs": 41340,
+      "endMs": 41520
+    },
+    {
+      "word": "again",
+      "startMs": 41520,
+      "endMs": 41760
+    },
+    {
+      "word": "and",
+      "startMs": 41760,
+      "endMs": 42120
+    },
+    {
+      "word": "sees",
+      "startMs": 42120,
+      "endMs": 42460
+    },
+    {
+      "word": "if",
+      "startMs": 42460,
+      "endMs": 42720
+    },
+    {
+      "word": "both",
+      "startMs": 42720,
+      "endMs": 42940
+    },
+    {
+      "word": "codes",
+      "startMs": 42940,
+      "endMs": 43400
+    },
+    {
+      "word": "match.",
+      "startMs": 43400,
+      "endMs": 43680
+    },
+    {
+      "word": "Easy",
+      "startMs": 45712,
+      "endMs": 45932
+    },
+    {
+      "word": "way",
+      "startMs": 45932,
+      "endMs": 46132
+    },
+    {
+      "word": "to",
+      "startMs": 46132,
+      "endMs": 46312
+    },
+    {
+      "word": "remember,",
+      "startMs": 46312,
+      "endMs": 46712
+    },
+    {
+      "word": "encoding",
+      "startMs": 47292,
+      "endMs": 47712
+    },
+    {
+      "word": "is",
+      "startMs": 47712,
+      "endMs": 47992
+    },
+    {
+      "word": "reformat,",
+      "startMs": 47992,
+      "endMs": 48632
+    },
+    {
+      "word": "encryption",
+      "startMs": 49092,
+      "endMs": 49532
+    },
+    {
+      "word": "is",
+      "startMs": 49532,
+      "endMs": 49872
+    },
+    {
+      "word": "lock,",
+      "startMs": 49872,
+      "endMs": 50132
+    },
+    {
+      "word": "hashing",
+      "startMs": 50892,
+      "endMs": 51292
+    },
+    {
+      "word": "is",
+      "startMs": 51292,
+      "endMs": 51492
+    },
+    {
+      "word": "a",
+      "startMs": 51492,
+      "endMs": 51592
+    },
+    {
+      "word": "one",
+      "startMs": 51592,
+      "endMs": 51812
+    },
+    {
+      "word": "-way",
+      "startMs": 51812,
+      "endMs": 52052
+    },
+    {
+      "word": "match.",
+      "startMs": 52052,
+      "endMs": 52532
+    },
+    {
+      "word": "So",
+      "startMs": 52872,
+      "endMs": 53112
+    },
+    {
+      "word": "if",
+      "startMs": 53112,
+      "endMs": 53232
+    },
+    {
+      "word": "an",
+      "startMs": 53232,
+      "endMs": 53352
+    },
+    {
+      "word": "app",
+      "startMs": 53352,
+      "endMs": 53572
+    },
+    {
+      "word": "ever",
+      "startMs": 53572,
+      "endMs": 53872
+    },
+    {
+      "word": "emails",
+      "startMs": 53872,
+      "endMs": 54272
+    },
+    {
+      "word": "you",
+      "startMs": 54272,
+      "endMs": 54552
+    },
+    {
+      "word": "your",
+      "startMs": 54552,
+      "endMs": 54732
+    },
+    {
+      "word": "real",
+      "startMs": 54732,
+      "endMs": 55012
+    },
+    {
+      "word": "password",
+      "startMs": 55012,
+      "endMs": 55492
+    },
+    {
+      "word": "in",
+      "startMs": 55492,
+      "endMs": 55752
+    },
+    {
+      "word": "plain",
+      "startMs": 55752,
+      "endMs": 55992
+    },
+    {
+      "word": "text,",
+      "startMs": 55992,
+      "endMs": 56492
+    },
+    {
+      "word": "tell",
+      "startMs": 56892,
+      "endMs": 56992
+    },
+    {
+      "word": "me",
+      "startMs": 56992,
+      "endMs": 57152
+    },
+    {
+      "word": "in",
+      "startMs": 57152,
+      "endMs": 57252
+    },
+    {
+      "word": "the",
+      "startMs": 57252,
+      "endMs": 57332
+    },
+    {
+      "word": "comments",
+      "startMs": 57332,
+      "endMs": 57692
+    },
+    {
+      "word": "what",
+      "startMs": 57692,
+      "endMs": 57932
+    },
+    {
+      "word": "they",
+      "startMs": 57932,
+      "endMs": 58072
+    },
+    {
+      "word": "skipped.",
+      "startMs": 58072,
+      "endMs": 58412
+    }
+  ]
+}
