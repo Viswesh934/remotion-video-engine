@@ -1,0 +1,29 @@
+{
+  "beats": [
+    {
+      "id": "hook",
+      "text": "Most people are confused between encoding, encryption, and hashing. They all turn your text into weird-looking data, so it feels like the same thing. It is not.",
+      "pauseMs": 450
+    },
+    {
+      "id": "encode",
+      "text": "Encoding is not for security. You just change how data is written so a system can send or read it properly. No secret key, anyone can reverse it back.",
+      "pauseMs": 1700
+    },
+    {
+      "id": "encrypt",
+      "text": "Encryption is for hiding data. You lock your message with a key so nobody else can read it. Without that exact key, nobody gets the original text back.",
+      "pauseMs": 1700
+    },
+    {
+      "id": "hash",
+      "text": "Hashing is strictly one-way. You turn data into a short code you can never undo. To check a password later, the app runs it again and sees if both codes match.",
+      "pauseMs": 1700
+    },
+    {
+      "id": "summary",
+      "text": "Easy way to remember. Encoding is reformat. Encryption is lock. Hashing is a one-way match. So if an app ever emails you your real password in plain text, tell me in the comments what they skipped.",
+      "pauseMs": 600
+    }
+  ]
+}

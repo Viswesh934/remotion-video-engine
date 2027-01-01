@@ -50,6 +50,7 @@ coverage
 
 # Voice synthesis cache & generated audio
 .voice-cache/
+.kokoro/
 public/audio/
 public/images/
 
