@@ -1,0 +1,5 @@
+torch
+scipy
+numpy
+tokenizers<1.0.0
+pocket-tts

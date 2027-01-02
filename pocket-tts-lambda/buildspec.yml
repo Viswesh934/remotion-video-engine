@@ -1,0 +1,27 @@
+version: 0.2
+
+env:
+  variables:
+    IMAGE_TAG: latest
+  parameter-store:
+    HF_TOKEN: /pocket-tts/hf-token
+
+phases:
+  pre_build:
+    commands:
+      - test -n "$ECR_URI" || (echo "ECR_URI env var is required" && exit 1)
+      - test -n "$AWS_REGION" || (echo "AWS_REGION env var is required" && exit 1)
+      - aws ecr get-login-password --region "$AWS_REGION" | docker login --username AWS --password-stdin "$(echo "$ECR_URI" | cut -d'/' -f1)"
+  build:
+    commands:
+      - DOCKER_BUILDKIT=1 docker build --secret id=hf_token,env=HF_TOKEN -t "$ECR_URI:$IMAGE_TAG" .
+  post_build:
+    commands:
+      - docker push "$ECR_URI:$IMAGE_TAG"
+      - |
+        if [ -n "$LAMBDA_FUNCTION_NAME" ]; then
+          aws lambda update-function-code \
+            --function-name "$LAMBDA_FUNCTION_NAME" \
+            --image-uri "$ECR_URI:$IMAGE_TAG" \
+            --region "$AWS_REGION"
+        fi
